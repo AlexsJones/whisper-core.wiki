@@ -1,5 +1,14 @@
 Please find an example of how the API is expected to be used
 
+
+### The callback setup
+When creating a session service you'll need to pass two function pointers for what should occur during linking and unlinking.
+
+This paradigm was chosen as there might be additional operations in UI programs that need to occur before either operation.
+
+In the example below I've passed some variables through with `optargs` but ultimately the only thing we need to ensure is we call `auth_comms_initiator_start` on a client that's initiating a connection.
+
+Note that the `E_AM_INITIATOR` and `E_AM_RECEIVER` can be used to selectively choose functionality on the linking e.g. On the linking of the receiver you do not need to initiate the auth comms connection.
 ```C
 int linking_test_procedure(session *s,linked_session_type session_type,
     void *optargs) {
