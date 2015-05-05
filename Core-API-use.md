@@ -12,6 +12,12 @@ Both `session` and `peer` are controlled by `session_service` and `discovery_ser
 
 Overall the session_service links two peers together and then starts the `auth_comms` service to establish a secure link.
 
+```
+| Discovery Service | ----------Remote peers-----> | Session Service | <------------
+|  Peer store       |                                      |                        | 
+                                                   | Auth comms service| ->  |Secure comms|
+
+```
 
 ### The callback setup
 When creating a session service you'll need to pass two function pointers for what should occur during linking and unlinking.
