@@ -1,5 +1,17 @@
 Please find an example of how the API is expected to be used
 
+### Brief explanation
+
+The API works on a few levels but for developers it should be fairly simple.
+
+The discovery service and peerstore to give you a list of `peer` type data structures.
+
+To create a conversation between peers you link them with `session`
+
+Both `session` and `peer` are controlled by `session_service` and `discovery_service` respectively.
+
+Overall the session_service links two peers together and then starts the `auth_comms` service to establish a secure link.
+
 
 ### The callback setup
 When creating a session service you'll need to pass two function pointers for what should occur during linking and unlinking.
