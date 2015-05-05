@@ -38,6 +38,8 @@ int unlinking_test_procedure(session *s,linked_session_type session_type,
 }
 ```
 
+### The initialisation
+
 In the main program this would be the procedure to setup the session_service and create a linked session.
 ```C
 //Function pointers to the linking procedures
