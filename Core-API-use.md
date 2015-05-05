@@ -16,12 +16,17 @@ int linking_test_procedure(session *s,linked_session_type session_type,
     discovery_service *ds = (discovery_service*)optargs;
 
     int init_port = rand() % 1000;
+
+    //port control could also be passed in with opt args in a DTO, but it's here for example
     port_control_service *ps = port_control_service_create(8000 + 
         init_port,
         12341,1);
-    
+
+    //For the sake of this example auth comms is global, but regardless of where you set it,
+    //you have to initialise the listener.
     ac = auth_comms_create();
     ac->listener = jnx_socket_tcp_listener_create("9991",AF_INET,15);
+    
     auth_comms_initiator_start(ac,ds,ps,s);
   }
   return 0;
