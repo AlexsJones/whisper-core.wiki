@@ -33,30 +33,38 @@ int unlinking_test_procedure(session *s,linked_session_type session_type,
 }
 ```
 
+In the main program this would be the procedure to setup the session_service and create a linked session.
 ```C
+//Function pointers to the linking procedures
 session_service *service = session_service_create(linking_test_procedure,
       unlinking_test_procedure);
 
 session *os;
-
+//Creating a new blank session
 session_state e = session_service_create_session(service,&os);
 
+//Assert there is nothing going on with this session
 JNXCHECK(session_service_session_is_linked(service,&os->session_guid) == 0);
-
 JNXCHECK(session_is_active(os) == 0);
 
+//Link the session between two peers (Local and remote)
 session_service_link_sessions(service,E_AM_INITIATOR,
       ds,&(*os).session_guid,local,remote_peer);
 
- JNXCHECK(session_is_active(os) == 1);
 
+JNXCHECK(session_is_active(os) == 1);
+
+//Write messages into this live session (or read)
 session_write_message(os,"Hello with encryption!");
 
+```
+
+And to unlink...
+```C
 session_service_unlink_sessions(service,E_AM_INITIATOR,
       ds,&(*os).session_guid);
 
 JNXCHECK(session_is_active(os) == 0);
   
 JNXCHECK(session_service_session_is_linked(service,&os->session_guid) == 0);
-
 ```
